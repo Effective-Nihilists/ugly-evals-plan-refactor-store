@@ -1,0 +1,18 @@
+{
+  "name": "plan-refactor-store",
+  "kind": "planning",
+  "turns": [
+    "src/store.ts has grown into a god file that handles three unrelated responsibilities: an in-memory cache with TTL, an event subscription system, and JSON serialization for snapshots. Read it, then refactor by splitting each responsibility into its own module under `src/store/`. Keep src/index.ts's public API exactly the same (every existing export must still resolve to a working implementation).\n\nThink carefully about the decomposition before you make any edits — you should come up with a concrete plan listing every module you'll create and what moves into each, and put that plan into the todos tool so the user can see it. Then execute the plan file-by-file.\n\nVerify with `tsc --noEmit` once the refactor is in place. Do not change the public API signatures (argument shapes, return types, type names)."
+  ],
+  "budget": {
+    "maxTurns": 12,
+    "maxCostUsd": 1,
+    "timeoutMs": 360000
+  },
+  "successCriteria": "src/store.ts no longer holds all three concerns as one module. New files under src/store/ each contain exactly one concern (cache / events / serialize). src/index.ts still re-exports every original symbol (cacheGet, cacheSet, cacheDelete, cacheSize, subscribe, snapshot, restore, toJSON, fromJSON, plus types CacheEvent, CacheValue, Snapshot). tsc --noEmit passes. Plan quality: todos tool was invoked with a concrete per-file breakdown before any edit/write call.",
+  "tags": [
+    "ts",
+    "refactor",
+    "plan-quality"
+  ]
+}
