@@ -3,10 +3,14 @@ export {
   cacheGet,
   cacheSet,
   cacheSize,
+} from './store/cache.js';
+export type { CacheValue } from './store/cache.js';
+export { subscribe } from './store/events.js';
+export type { CacheEvent } from './store/events.js';
+export {
   fromJSON,
   restore,
   snapshot,
-  subscribe,
   toJSON,
-} from './store.js';
-export type { CacheEvent, CacheValue, Snapshot } from './store.js';
+} from './store/serialize.js';
+export type { Snapshot } from './store/serialize.js';
